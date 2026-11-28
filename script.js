@@ -3,8 +3,9 @@
 const work = document.querySelector(".work");
 const track = document.querySelector(".work-track");
 
+// Telefon nebo velmi nízké okno: místo scrollu se karty posouvají prstem (musí sedět s work.css)
 function isMobile() {
-  return window.innerWidth <= 760;
+  return window.innerWidth <= 760 || window.innerHeight < 520;
 }
 
 // Sekce Work je tak vysoká, aby se dalo scrollovat přes všechny karty

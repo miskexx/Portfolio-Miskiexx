@@ -39,3 +39,22 @@ nav {
   font-size: 15px;
   letter-spacing: 0.04em;
 }
+
+
+/* --- telefon: menší lišta --- */
+
+@media (max-width: 760px) {
+  header {
+    padding: 16px var(--padding);
+  }
+
+  header .year p {
+    font-size: 16px;
+  }
+
+  nav {
+    top: 46px;
+    gap: 16px;
+    font-size: 13px;
+  }
+}

@@ -23,6 +23,13 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;   /* telefon nezvětšuje písmo sám od sebe */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -32,6 +39,7 @@ body {
   background-color: var(--black);
   color: var(--white);
   overflow-x: hidden;
+  overflow-x: clip;   /* nerozbíjí position: sticky (iPhone) */
 }
 
 a {
@@ -50,6 +58,8 @@ a:focus-visible {
 
 footer {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: space-between;
   padding: 40px var(--padding);
   font-family: var(--font-title);

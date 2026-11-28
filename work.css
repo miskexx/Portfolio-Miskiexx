@@ -8,10 +8,21 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;   /* na tabletu počítá s lištou prohlížeče */
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.swipe-hint {
+  display: none;   /* ukáže se jen na telefonu */
+  width: max-content;
+  margin: 0 var(--padding);
+  padding: 6px 14px;
+  font-size: 11px;
+  border: 1px solid var(--white);
+  border-radius: 8px;
 }
 
 .work h2 {
@@ -36,6 +47,10 @@
 .work-card {
   flex: none;
   width: min(520px, 78vw);
+
+  /* na nižších oknech je karta menší, aby se vešla i s popisem */
+  width: min(520px, 78vw, calc((100vh - 320px) * 1.6));
+  width: min(520px, 78vw, calc((100dvh - 320px) * 1.6));
 }
 
 .shot {
@@ -118,24 +133,40 @@
 }
 
 
-/* --- mobil: obyčejný swipe do stran --- */
+/* --- telefon a velmi nízká okna: obyčejný swipe do stran --- */
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 519px) {
   .work-sticky {
+    display: block;
     position: static;
     height: auto;
+    overflow: visible;
     padding: 60px 0;
   }
 
+  .work h2 {
+    margin-bottom: 12px;
+  }
+
+  .swipe-hint {
+    display: block;
+  }
+
   .work-track {
-    width: auto;
+    width: 100%;
+    max-width: 100%;
     padding-top: 30px;
     padding-bottom: 20px;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--padding);
+    will-change: auto;
   }
 
   .work-card {
+    width: min(520px, 78vw);
     scroll-snap-align: start;
   }
 }

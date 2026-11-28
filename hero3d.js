@@ -9,6 +9,7 @@ const orbit = document.querySelector(".orbit");
 
 // Kolik šířky orbitu má nápis zabírat (0.62 = 62 %)
 const LOGO_WIDTH = 0.62;
+const LOGO_WIDTH_MOBILE = 0.74;   // na telefonu je nápis o něco větší
 
 // Jak moc se nápis naklání za myší (0 = vůbec, 0.35 = původní hodnota)
 const MOUSE_TILT_Y = 0.08;   // doleva / doprava
@@ -87,8 +88,9 @@ new GLTFLoader().load(
 
 function fitCamera() {
   const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const logoWidth = window.innerWidth <= 760 ? LOGO_WIDTH_MOBILE : LOGO_WIDTH;
 
-  const distanceByWidth = modelSize.x / (LOGO_WIDTH * 2 * tan * camera.aspect);
+  const distanceByWidth = modelSize.x / (logoWidth * 2 * tan * camera.aspect);
   const distanceByHeight = modelSize.y / (0.9 * 2 * tan);
 
   camera.position.set(0, 0, Math.max(distanceByWidth, distanceByHeight) + modelSize.z / 2);
