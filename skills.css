@@ -1,0 +1,230 @@
+/* ===== Skills (kontakt + CV + softwary) ===== */
+
+.skills {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 100px var(--padding) 140px;
+}
+
+.collage {
+  position: relative;
+  width: min(860px, 100%);
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  column-gap: 6%;
+  align-items: start;
+  padding-bottom: 80px;
+}
+
+
+/* --- bílá karta s kontaktem --- */
+
+.contact {
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 2;
+  margin-top: 40px;
+  padding: 12px 12px 22px;
+  background-color: var(--white);
+  color: var(--black);
+  border-radius: 26px;
+  transform: rotate(-1.5deg);
+}
+
+.contact .photo {
+  aspect-ratio: 1 / 1.05;
+  margin-bottom: 14px;
+  overflow: hidden;
+  background-color: #bb3333;   /* barva, než se fotka načte */
+  border-radius: 20px;
+}
+
+/* fotka vyplní celé políčko */
+.contact .photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-bold);
+  font-size: clamp(16px, 2.6vw, 24px);
+}
+
+.contact h3 ~ h3 {
+  margin-top: 18px;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+.contact p {
+  margin: 12px 0 0;
+  font-size: clamp(10px, 1.3vw, 12px);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+
+/* --- zelený papír s CV --- */
+
+.cv {
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
+  padding: 34px 34px 40px;
+  background: linear-gradient(160deg, #b4c698, #9fb584);
+  color: var(--black);
+  border-radius: 10px;
+  transform: rotate(0.6deg);
+}
+
+.cv h4 {
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  font-family: var(--font-bold);
+  font-size: clamp(14px, 2.2vw, 19px);
+  border-bottom: 1.5px dashed var(--black);
+}
+
+.cv h4:first-child {
+  margin-top: 0;
+}
+
+.cv-entry {
+  margin-bottom: 12px;
+}
+
+.cv-entry h5 {
+  margin: 0 0 2px;
+  font-family: var(--font-bold);
+  font-size: clamp(11px, 1.5vw, 13px);
+}
+
+.cv p,
+.cv li {
+  font-size: clamp(11px, 1.5vw, 13px);
+  line-height: 1.5;
+}
+
+.cv p {
+  margin: 0;
+}
+
+.cv ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv li::before {
+  content: "✦";
+  margin-right: 10px;
+}
+
+.cv-note {
+  position: absolute;
+  top: -34px;
+  right: 2%;
+  z-index: 4;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(28px, 5vw, 48px);
+  color: #cfe2b4;
+  transform: rotate(-8deg);
+}
+
+
+/* --- modrá karta se softwary (zasahuje do rohu CV) --- */
+
+.software {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  z-index: 3;
+  width: 62%;
+  margin: 0 -4% -50px 0;
+  padding: 18px 20px;
+  background-color: var(--blue);
+  color: var(--black);
+  border-radius: 6px;
+}
+
+.software h4 {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  font-family: var(--font-bold);
+  font-size: clamp(13px, 2vw, 17px);
+  border-bottom: 1.5px dashed var(--black);
+}
+
+.software ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.software li {
+  padding: 4px 10px;
+  font-family: var(--font-bold);
+  font-size: clamp(11px, 1.4vw, 13px);
+  border: 2px solid var(--black);
+  border-radius: 8px;
+}
+
+
+/* --- hvězdná tříšť u karty --- */
+
+.burst {
+  position: absolute;
+  right: -4%;
+  top: 46%;
+  z-index: 4;
+  width: 70px;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2.5;
+}
+
+
+/* --- mobil: karty pod sebou --- */
+
+@media (max-width: 700px) {
+  .collage {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+    padding-bottom: 0;
+  }
+
+  .contact,
+  .cv,
+  .software {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .contact {
+    width: 70%;
+  }
+
+  .software {
+    width: 100%;
+    margin: 0;
+  }
+
+  .burst {
+    display: none;
+  }
+}

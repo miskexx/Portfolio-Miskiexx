@@ -1,0 +1,141 @@
+/* ===== Work (horizontální scroll) ===== */
+
+.work {
+  position: relative;
+}
+
+.work-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.work h2 {
+  margin: 0 0 4vh;
+  padding: 0 var(--padding);
+  font-family: var(--font-title);
+  font-size: clamp(40px, 9vw, 120px);
+  line-height: 1;
+}
+
+.work-track {
+  display: flex;
+  gap: clamp(44px, 6vw, 84px);
+  width: max-content;
+  padding: 0 var(--padding);
+  will-change: transform;
+}
+
+
+/* --- karta projektu: obrázek + zelená podložka --- */
+
+.work-card {
+  flex: none;
+  width: min(520px, 78vw);
+}
+
+.shot {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  transform: rotate(-1deg);
+  transition: transform 0.25s;
+}
+
+.work-card:nth-child(even) .shot {
+  transform: rotate(1.2deg);
+}
+
+.shot:hover {
+  transform: translateY(-6px) rotate(0deg);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  background-color: #222222;
+  border-radius: 8px;
+}
+
+/* zelená podložka za obrázkem */
+.shot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--jellygreen);
+  border-radius: 8px;
+  transform: translate(14px, 14px);
+}
+
+.work-card:nth-child(even) .shot::before {
+  transform: translate(-14px, 14px);
+}
+
+
+/* --- štítky technologií (stejné zaoblení jako SCROLL DOWN) --- */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 30px;
+}
+
+.tags span {
+  padding: 6px 14px;
+  font-size: 11px;
+  color: var(--jellygreen);
+  border: 1px solid var(--jellygreen);
+  border-radius: 8px;
+}
+
+
+/* --- popis projektu pod kartou --- */
+
+.work-card p {
+  max-width: 46ch;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cfcfcf;
+}
+
+
+/* --- nižší okna: menší nadpis, ať se karty vejdou --- */
+
+@media (max-height: 780px) {
+  .work h2 {
+    font-size: 64px;
+  }
+}
+
+
+/* --- mobil: obyčejný swipe do stran --- */
+
+@media (max-width: 760px) {
+  .work-sticky {
+    position: static;
+    height: auto;
+    padding: 60px 0;
+  }
+
+  .work-track {
+    width: auto;
+    padding-top: 30px;
+    padding-bottom: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .work-card {
+    scroll-snap-align: start;
+  }
+}

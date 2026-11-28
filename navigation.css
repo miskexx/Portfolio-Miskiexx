@@ -1,0 +1,41 @@
+/* ===== Horní lišta (rok + menu) ===== */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 22px var(--padding);
+  mix-blend-mode: difference;
+}
+
+header .year {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+header .year p {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+
+header .line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--white);
+}
+
+nav {
+  position: absolute;
+  top: 56px;
+  right: var(--padding);
+  display: flex;
+  gap: 22px;
+  font-family: var(--font-title);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}

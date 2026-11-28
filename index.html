@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600&family=Caveat&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="skills.css">
+  <link rel="stylesheet" href="work.css">
+</head>
+<body>
+
+  <!-- Definice hvězdy a jejího chromového gradientu (používá se v hero) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <radialGradient id="chrome" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset="0.45" stop-color="#a9a9a9"/>
+        <stop offset="1" stop-color="#4a4a4a"/>
+      </radialGradient>
+      <path id="star" d="M0,-1 Q.16,-.16 1,0 Q.16,.16 0,1 Q-.16,.16 -1,0 Q-.16,-.16 0,-1Z"/>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="year">
+      <span class="line"></span>
+      <p>2026</p>
+      <span class="line"></span>
+    </div>
+    <nav>
+      <a href="#skills">RESUME</a>
+      <a href="#work">WORK</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO: nápis z Blenderu + čára s hvězdami ===== -->
+    <section class="hero" id="hero">
+      <span class="barcode left"></span>
+      <span class="barcode right"></span>
+      <p class="badge">IT STUDENT AND WEB DEVELOPER</p>
+
+      <div class="orbit">
+
+        <!-- zadní půlka čáry (je za nápisem) -->
+        <svg class="orbit-back" viewBox="0 0 1000 500">
+          <g class="spin">
+            <g transform="rotate(-8 500 250)">
+              <path class="ring" d="M30,250 A470,120 0 0 1 970,250"/>
+              <use href="#star" transform="translate(58 209) scale(14)" fill="url(#chrome)"/>
+              <use href="#star" transform="translate(942 209) scale(26)" fill="url(#chrome)"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- 3D nápis z Blenderu (port.glb), vykresluje ho hero3d.js -->
+        <h1>
+          <canvas class="logo-3d" role="img" aria-label="Portfolio"></canvas>
+          <span class="logo-fallback">PORT<br>FOLIO</span>
+        </h1>
+
+        <!-- přední půlka čáry (je před nápisem) -->
+        <svg class="orbit-front" viewBox="0 0 1000 500">
+          <g class="spin">
+            <g transform="rotate(-8 500 250)">
+              <path class="ring" d="M970,250 A470,120 0 0 1 30,250"/>
+              <use href="#star" transform="translate(66 292) scale(46)" fill="url(#chrome)"/>
+            </g>
+          </g>
+        </svg>
+
+      </div>
+
+      <svg class="sparkle" viewBox="-12 -12 24 24" aria-hidden="true">
+        <path d="M0,-11V11M-11,0H11M-8,-8L8,8M-8,8L8,-8"/>
+      </svg>
+      <a class="scroll-hint" href="#skills">SCROLL DOWN ⌄</a>
+    </section>
+
+
+    <!-- ===== SKILLS: kontakt, CV a softwary ===== -->
+    <section class="skills" id="skills">
+      <div class="collage">
+
+        <div class="contact">
+          <div class="photo" role="img" aria-label="Fotografie">
+            <img src="image.jpg" alt="fotka">
+          </div>
+          <h3>CONTACT</h3>
+          <p>✉ michaela.fenclova4@seznam.cz</p>
+
+          <h3>GITHUB</h3>
+          <p><a href="https://github.com/miskexx">github.com/miskexx</a></p>
+        </div>
+
+        <p class="cv-note">CV</p>
+        <div class="cv">
+
+          <h4>EDUCATION</h4>
+          <div class="cv-entry">
+            <h5>2019 - 2023</h5>
+            <p>OA a SOŠ zemědělská a ekologická Žatec<br>Ekonomické lyceum</p>
+          </div>
+          <div class="cv-entry">
+            <h5>2023 - 2026</h5>
+            <p>Univerzita Karlova<br>Bakalářské studium - Informační technologie se zaměřením na vzdělávání</p>
+          </div>
+          <div class="cv-entry">
+            <h5>2026 - PRESENT</h5>
+            <p>Univerzita Karlova<br>Magisterské studium - Učitelství informačních a komunikačních technologií pro 2. stupeň základní školy a střední školy</p>
+          </div>
+
+          <h4>LANGUAGES</h4>
+          <ul>
+            <li>Angličtina (B1)</li>
+            <li>Němčina (A1)</li>
+          </ul>
+
+          <h4>CODING</h4>
+          <ul>
+            <li>HTML, CSS, JS</li>
+            <li>Three.js</li>
+            <li>PHP</li>
+            <li>Java (basic)</li>
+            <li>SQL</li>
+          </ul>
+
+        </div>
+
+        <div class="software">
+          <h4>SOFTWARES</h4>
+          <ul>
+            <li>Blender</li>
+            <li>Figma</li>
+            <li>GIMP</li>
+            <li>Audacity</li>
+            <li>Adobe Premiere</li>
+            <li>DaVinci Resolve</li>
+          </ul>
+        </div>
+
+        <svg class="burst" viewBox="-50 -50 100 100" aria-hidden="true">
+          <path d="M-40,10 L-14,4 L-30,-24 L-6,-8 L4,-40 L12,-10 L40,-22 L18,2 L36,24 L8,12 L2,40 L-8,14 L-30,30 L-18,8 Z"/>
+        </svg>
+
+      </div>
+    </section>
+
+
+    <!-- ===== WORK: projekty (scrollují se do strany) ===== -->
+    <section class="work" id="work">
+      <div class="work-sticky">
+        <h2>WORK</h2>
+
+        <div class="work-track">
+
+          <div class="work-card">
+            <a href="https://kraken.pedf.cuni.cz/~fenclovmich/blendit/index.html" class="shot">
+              <img src="work-img/bendit.png" alt="Blendit printscreen">
+            </a>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span><span>Three.js</span></div>
+            <p>Practical part of my Bachelor's Thesis. It teaches fundamentals of program Blender for beginners.</p>
+          </div>
+
+          <div class="work-card">
+            <a href="https://kraken.pedf.cuni.cz/~fenclovmich/CookBook/login.php" class="shot">
+              <img src="work-img/cookbook.png" alt="Cookbook printscreen">
+            </a>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>PHP</span></div>
+            <p>This website was created for sharing recipes with your friends and family.</p>
+          </div>
+
+          <div class="work-card">
+            <a href="https://kraken.pedf.cuni.cz/~fenclovmich/fitin/index.html" class="shot">
+              <img src="work-img/fitin.png" alt="FitIn printscreen">
+            </a>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <p>Website for creating outfits from a wardrobe using local storage in browser.</p>
+          </div>
+
+          <div class="work-card">
+            <a href="https://kraken.pedf.cuni.cz/~fenclovmich/solar/index.html" class="shot">
+              <img src="work-img/solar.png" alt="Solar system printscreen">
+            </a>
+            <div class="tags"><span>Three.js</span><span>JS</span></div>
+            <p>Interactive model of the solar system made with Three.js.</p>
+          </div>
+
+          <div class="work-card">
+            <a href="https://kraken.pedf.cuni.cz/~fenclovmich/kittv2/index.html" class="shot">
+              <img src="work-img/ucebny.png" alt="KITTV printscreen">
+            </a>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span><span>Three.js</span></div>
+            <p>Explore the classrooms of the KITTV department at PedF UK. Interactive site that gives you an insight into how lectures were being taught.</p>
+          </div>
+
+          <div class="work-card">
+            <a href="https://kraken.pedf.cuni.cz/~fenclovmich/kuma/" class="shot">
+              <img src="work-img/kuma.png" alt="KUMA printscreen">
+            </a>
+            <div class="tags"><span>HTML</span><span>CSS</span></div>
+            <p>Website made for local anime group.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Thank you</p>
+    <p>2026</p>
+  </footer>
+
+  <!-- three.js (pevná verze z CDN) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="hero3d.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
