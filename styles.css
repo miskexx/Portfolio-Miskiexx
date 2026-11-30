@@ -2,11 +2,10 @@
 
 :root {
   --black: #000000;
-  --white: #FFFFFF;
+  --white: #f2f2f2;
   --jellygreen: #8FC16A;
   --papergreen: #A9BD8D;
   --blue: #86ADB3;
-  --yellow: #F3F000;
 
   --padding: clamp(16px, 4vw, 48px);
 
@@ -69,3 +68,13 @@ footer {
 footer p {
   margin: 0;
 }
+
+/* Výběr textu */
+::selection {
+  background-color: var(--jellygreen);
+  color: var(--black);
+}
+
+.contact ::selection { background-color: var(--papergreen); }
+.cv ::selection      { background-color: var(--white); }
+.software ::selection { background-color: var(--white); }

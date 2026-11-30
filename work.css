@@ -49,8 +49,8 @@
   width: min(520px, 78vw);
 
   /* na nižších oknech je karta menší, aby se vešla i s popisem */
-  width: min(520px, 78vw, calc((100vh - 320px) * 1.6));
-  width: min(520px, 78vw, calc((100dvh - 320px) * 1.6));
+  width: min(520px, 78vw, calc((100vh - 370px) * 1.6));
+  width: min(520px, 78vw, calc((100dvh - 370px) * 1.6));
 }
 
 .shot {
@@ -92,6 +92,19 @@
 
 .work-card:nth-child(even) .shot::before {
   transform: translate(-14px, 14px);
+}
+
+/* --- název projektu --- */
+.work-card h3 {
+  margin: 30px 0 0;   /* 30px kvůli zelené podložce, která vyčnívá pod obrázek */
+  font-family: var(--font-bold);
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.tags {
+  margin-top: 12px;   /* bylo 30px, odstup teď řeší nadpis */
 }
 
 

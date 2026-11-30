@@ -253,3 +253,16 @@
     display: none;
   }
 }
+
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-icon {
+  flex: none;
+  width: clamp(18px, 2.4vw, 24px);
+  height: auto;
+}
